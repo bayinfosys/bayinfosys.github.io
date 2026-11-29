@@ -1,11 +1,11 @@
 ---
 date: 2026-05-27
-last_modified_at: 2026-11-14
+last_modified_at: 2026-11-29
 layout: article
 title: "Why Private Inference Is Not Fully Private (Yet)"
 seo_title: "Encrypted AI Inference: Homomorphic Encryption and Confidential Computing"
 description: "Self-hosted AI still computes on plaintext. How homomorphic encryption would close that gap, why it is not yet practical for LLMs, and what confidential computing offers meanwhile."
-keywords: ["homomorphic encryption", "fully homomorphic encryption", "encrypted inference", "private inference cryptography", "fhe machine learning", "homomorphic encryption llm", "confidential computing", "confidential computing gpu"]
+keywords: ["homomorphic encryption", "fully homomorphic encryption", "encrypted inference", "private inference cryptography", "fhe machine learning", "homomorphic encryption llm", "confidential computing", "confidential computing gpu", "openai private inference"]
 topic: "Infrastructure"
 related:
   - 40-private-inference
@@ -80,6 +80,8 @@ The result is an overhead of several orders of magnitude, depending on the model
 Between plaintext inference and FHE sits confidential computing. A trusted execution environment (TEE) is a hardware-enforced enclave: code and data inside it are isolated from the host operating system and hypervisor, and memory is encrypted outside the processor. Intel SGX and TDX and AMD SEV provide this on CPUs. NVIDIA's data-centre GPUs from the H100 onwards add a confidential computing mode, which extends the protection to the GPU and makes it relevant to LLM inference.
 
 The host cannot see inside the enclave even with full control of the operating system, and remote attestation lets a client check what code is running before sending data. The computation still runs on plaintext inside the enclave, and the guarantee rests on the hardware manufacturer's implementation, the same kind of trust placed in the secure element that holds keys in a phone.
+
+Model providers now sell this as a product. OpenAI's Private Inference, announced in preview at DevDay 2026, runs its models inside such enclaves. That protects data in use, but the data still goes to the provider; [what private AI inference is](/library/40-private-inference.html#private-inference-from-a-model-provider) compares it with keeping data inside your own boundary.
 
 ## What a private deployment can add today
 

@@ -1,11 +1,11 @@
 ---
 date: 2026-04-15
-last_modified_at: 2026-11-14
+last_modified_at: 2026-11-29
 layout: article
 title: "What Is Private AI Inference?"
 seo_title: "What Is Private AI Inference? Running AI on Your Own Servers"
 description: "Private AI inference runs a model on infrastructure you control, so prompts and documents never reach a model provider. How it works, where it runs, who provides it, how personal data is protected, and what it costs."
-keywords: ["private inference", "private ai inference", "what is private inference", "private cloud inference", "private ai deployment", "secure ai inference", "on-premise ai", "open weight models"]
+keywords: ["private inference", "private ai inference", "what is private inference", "private cloud inference", "private ai deployment", "secure ai inference", "on-premise ai", "open weight models", "openai private inference", "confidential computing"]
 topic: "Architecture & Deployment"
 cta: private-inference
 related:
@@ -59,12 +59,19 @@ Suppliers can run models inside a boundary and occaisionally send data to extern
 | Cloud providers' managed model services | AWS Bedrock, and the Azure and Google equivalents, in a region you choose | It goes to the provider's service, in your chosen region | The cloud provider |
 | Private deployment services | Hugging Face Inference Endpoints with private networking, Baseten, AWS SageMaker private endpoints | No; dedicated infrastructure in an agreed region | The supplier |
 | Your own team | Open-source serving software such as vLLM or Ollama | No | You |
-| Consultancies and IT partners | Bay Information Systems deploys marigold, its open-source platform, on your servers or in your cloud account | No | You, after handover, or the partner |
+| Consultancies and IT partners | Bay Information Systems deploys [marigold](https://marigold.run), its open-source private inference platform, on your servers or in your cloud account | No | You, after handover, or the partner |
 | Open-weight API providers | Together AI, Groq, Fireworks AI, DeepInfra | Yes; requests go to their shared servers | The provider |
+| Model providers with confidential computing | OpenAI Private Inference (preview) | Yes; requests go to the provider and are processed inside a hardware enclave | The provider |
 
 An open-weight API provider serves public weights, which makes its claim not to train on your data checkable, but the data still travels to its infrastructure. Where the constraint is data egress itself, it does not qualify.
 
 An IT consultancy can deploy private inference for its own clients with the same software. marigold is released under the MIT licence, so a partner can install and operate it on a client's hardware or cloud account without a licence from Bay Information Systems.
+
+## Private inference from a model provider
+
+Model providers now use the term for a different arrangement. OpenAI announced Private Inference at DevDay 2026, in preview, as part of its Private Intelligence offering. Requests still go to OpenAI, but the model runs inside a confidential-computing enclave, designed so that the operator cannot read prompts and responses while they are processed, and remote attestation lets a client check what is running before it sends data. ([Why private inference is not fully private yet](/library/72-private-inference-fhe.html#confidential-computing) explains how enclaves work.)
+
+That protects data in use. It does not keep data inside your boundary: each request still crosses to the provider's infrastructure and jurisdiction, and the guarantee rests on the hardware manufacturer and the provider's attestation. Where the constraint is data egress, as it is for most regulated work, it does not qualify, for the same reason an open-weight API provider does not. What it offers is access to closed frontier models that cannot run on your own hardware.
 
 ## How is personal data protected during model serving?
 

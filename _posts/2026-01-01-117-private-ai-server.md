@@ -70,7 +70,7 @@ The serving software decides how many people the server can handle at once. ([Ho
 
 - **Ollama and llama.cpp** suit one user or a small team: simple to install, efficient with quantised models, and limited under concurrent load.
 - **vLLM** suits an API with many simultaneous users, through continuous batching and PagedAttention.
-- **marigold**, Bay Information Systems' open-source platform, suits a server shared by several applications and model types (text, embeddings, images, speech), with requests queued and composed into typed pipelines.
+- **[marigold](https://marigold.run)**, Bay Information Systems' open-source private inference platform, suits a server shared by several applications and model types (text, embeddings, images, speech), with requests queued and composed into typed pipelines.
 
 All three expose OpenAI-compatible endpoints, so applications written for a hosted API point at the server by changing one address, and the serving software can change later without touching them.
 
