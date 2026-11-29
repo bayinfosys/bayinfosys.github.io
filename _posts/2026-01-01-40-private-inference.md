@@ -24,13 +24,13 @@ Private inference means running an AI model on infrastructure you control: your 
 
 (In research, "private inference" also names cryptographic methods that let a model compute on data it cannot read. Those are covered in [why private inference is not fully private yet](/library/72-private-inference-fhe.html). This article uses the operational meaning.)
 
-Regulated sectors are often required to have this. If a team builds a prototype on a cloud API, legal or compliance reviews the architecture and cannot allow the prototype into production. Typically this is due to data controls, but may also be for jurisdicational oversight or disaster recovery plans. Health data under NHS frameworks, financial data under FCA conduct rules and client data under confidentiality agreements cannot go to an external API endpoint.
+Regulated sectors are often required to have this. If a team builds a prototype on a cloud API, legal or compliance reviews the architecture and cannot allow the prototype into production. Typically this is due to data controls, but may also be for jurisdictional oversight or disaster recovery plans. Health data under NHS frameworks, financial data under FCA conduct rules and client data under confidentiality agreements cannot go to an external API endpoint.
 
 ## How does private inference work?
 
 A cloud AI API bundles the model and the infrastructure. A request travels to the provider's servers, runs against the provider's model, and comes back.
 
-Open-weight models separate these two issues. Llama, Mistral, Qwen and others publish models weights (binary files that make up the model), which any organisation can download and run on its own hardware. The model then runs alongside the data. The provider drops out of the arrangement and governance and regulatory issues are greatly simplified.
+Open-weight models separate these two issues. Llama, Mistral, Qwen and others publish model weights (binary files that make up the model), which any organisation can download and run on its own hardware. The model then runs alongside the data. The provider drops out of the arrangement and governance and regulatory issues are greatly simplified.
 
 The software that serves the model usually speaks the same HTTP interface as the OpenAI API. vLLM, Ollama and marigold all expose OpenAI-compatible endpoints, so an application written against a hosted API moves to private inference by changing the address it calls. (The serving options are compared in [how to self-host an LLM](/library/63-private-inference-stack.html).)
 
@@ -52,7 +52,7 @@ Private inference runs in one of three places:
 
 ## Who provides private inference?
 
-Suppliers can run models inside a boundary and occaisionally send data to external servers.
+Some suppliers run models inside a boundary; others send data to their own servers.
 
 | Supplier | Examples | Data egress? | Operator |
 |---|---|---|---|
@@ -75,7 +75,7 @@ That protects data in use. It does not keep data inside your boundary: each requ
 
 ## How is personal data protected during model serving?
 
-Moving the model inside your trust boundary removes the model provider from the data flow. Remaining personal data that still needs the usual controls of any internal system.
+Moving the model inside your trust boundary removes the model provider from the data flow. Personal data inside the boundary still needs the usual controls of any internal system.
 
 **The boundary.** Prompts, documents and responses stay on infrastructure you control. Under UK GDPR, whoever operates that infrastructure for you acts as a processor, under a data processing agreement. ([Data controller or processor](/library/110-data-processor-or-controller.html) sets out the roles.)
 
