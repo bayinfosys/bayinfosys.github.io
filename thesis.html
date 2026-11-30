@@ -1,0 +1,110 @@
+---
+layout: default
+title: "Product development as infrastructure"
+seo_title: "Product Development as Infrastructure: Our Thesis"
+description: "The thesis behind Bay Information Systems' products: a product can carry its own means of improvement, on hardware the owner controls, with a person as the responsible owner."
+keywords: ["product development", "ai-assisted development", "self-hosted ai", "local ai applications", "privacy-friendly analytics", "human in the loop"]
+permalink: /thesis.html
+---
+
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <h1>Product development as infrastructure</h1>
+      <p class="lead mt-3">Bay Information Systems builds its products on one thesis: a product can carry its own means of improvement. The models that generate it, the signals that measure it and the processes that change it run as part of the product, on hardware the owner controls, and a person as the responsible and accountable owner.</p>
+      <p>Improvement usually runs as a project. Feedback is collected, releases are planned, changes are delivered with oversight. Generative models make content and code cheap enough to produce all the time, and what stays important judgement: what is better? who accepts the change? who decides what to keep? The thesis puts that judgement at the centre. Around it is infrastructure.</p>
+
+      <section class="mt-5" aria-labelledby="th-stream">
+        <h2 id="th-stream">The stream</h2>
+        <p>The generative AI world is one of content-abundance. Steering is better than selection. Enable the user to adjust <i>flow</i> and keep the system moving.</p>
+        <p>For people who build products, agents propose changes faster reviewers can read; proposals form a stream of their own. The person who steers that flow is responsible and accountable.</p>
+        <p>Steering needs controls a person can feel and intuit, with a visible effect on the outcome. Designing those controls is an open problem. Our products are where we work on it.</p>
+      </section>
+
+      <section class="mt-5" aria-labelledby="th-loop">
+        <h2 id="th-loop">The loop</h2>
+        <p>Three parts make the loop, each with its own job. A source generates, a gauge measures, and a weir holds back changes until we are ready.</p>
+        <figure class="mt-4">
+          <svg viewBox="0 40 760 256" role="img" aria-labelledby="th-loop-title" style="width: 100%; height: auto; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;" font-size="13">
+            <title id="th-loop-title">A person accepts the change.</title>
+            <defs>
+              <marker id="th-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#888"/>
+              </marker>
+            </defs>
+            <g fill="none" stroke="#888" stroke-width="1.25">
+              <path d="M244 112H276" marker-end="url(#th-arrow)"/>
+              <path d="M484 112H516" marker-end="url(#th-arrow)"/>
+              <path d="M620 152V184H140V152" marker-end="url(#th-arrow)"/>
+            </g>
+            <text x="260" y="62" text-anchor="middle" font-size="11.5" fill="#888">signals</text>
+            <text x="500" y="62" text-anchor="middle" font-size="11.5" fill="#888">findings</text>
+            <text x="380" y="176" text-anchor="middle" font-size="11.5" fill="#888">accepted changes</text>
+            <g>
+              <rect x="36" y="72" width="208" height="80" rx="8" fill="#FFF" stroke="#AAA" stroke-width="1.25"/>
+              <text x="52" y="96" font-weight="600" fill="#444">The product: the stream</text>
+              <text x="52" y="116" font-size="11.5" fill="#444">Generated content, steered</text>
+              <text x="52" y="132" font-size="11.5" fill="#444">by users; generating signal</text>
+            </g>
+            <g>
+              <rect x="276" y="72" width="208" height="80" rx="8" fill="#FFF" stroke="#AAA" stroke-width="1.25"/>
+              <text x="292" y="96" font-weight="600" fill="#444">Clientlog: the measurement</text>
+              <text x="292" y="116" font-size="11.5" fill="#444">Measures events against</text>
+              <text x="292" y="132" font-size="11.5" fill="#444">definitions kept as code</text>
+            </g>
+            <g>
+              <rect x="516" y="72" width="208" height="80" rx="8" fill="#EEE" stroke="#333" stroke-width="2"/>
+              <text x="532" y="96" font-weight="600" fill="#333">Workplan: the weir</text>
+              <text x="532" y="116" font-size="11.5" fill="#333">A person reviews</text>
+              <text x="532" y="132" font-size="11.5" fill="#333">proposed changes</text>
+            </g>
+            <g>
+              <rect x="36" y="208" width="688" height="64" rx="8" fill="#EEE" stroke="#AAA" stroke-width="1.25"/>
+              <text x="52" y="232" font-weight="600" fill="#444">Marigold: the source</text>
+              <text x="52" y="252" font-size="11.5" fill="#444">Runs models which support the loop, on hardware the owner controls</text>
+            </g>
+          </svg>
+          <figcaption class="text-muted small mt-2">The loop. Marigold sits under all three parts, so every model the loop uses runs on hardware the owner controls.</figcaption>
+        </figure>
+        <p>The products are tested on our own work first. Workplan plans the development of Marigold, and Clientlog measures this site and our libraries.</p>
+      </section>
+
+      <section class="mt-5" aria-labelledby="th-products">
+        <h2 id="th-products">The products</h2>
+
+        <div class="sov-option">
+          <h3>Marigold: the source</h3>
+          <p>A package manager and runtime for local AI applications. Every application on a machine shares one model layer: weights are downloaded once, held in one cache, and queued for the GPU. Applications are small packages, installed by name from registries, and able to run offline. Marigold can also host Clientlog and Workplan.</p>
+          <p class="sov-meta"><a href="https://marigold.run" target="_blank" rel="noopener">marigold.run</a> &middot; <a href="https://github.com/bayinfosys/marigold" target="_blank" rel="noopener">Source on GitHub</a> &middot; Open source</p>
+        </div>
+
+        <div class="sov-option">
+          <h3>Clientlog: the measurement</h3>
+          <p>Cookieless analytics that classify events by rules. The rules are plain YAML kept in the product's repository, so a person or a model can draft rules and check them before they apply, like any other change. Results arrive as digests and webhooks, ready for ingest.</p>
+          <p class="sov-meta"><a href="https://www.clientlog.bayis.co.uk/" target="_blank" rel="noopener">clientlog.bayis.co.uk</a></p>
+        </div>
+
+        <div class="sov-option">
+          <h3>Workplan: the weir</h3>
+          <p>Planning for AI-assisted development, kept in git itself. A workplan describes the goals, it is broken down into tasks, and incremental changes proposed to read the goal; the maintainer reads it and accepts or rejects each patch. On full-auto an agent can do all the work, or it can be entirely human.</p>
+          <p class="sov-meta"><a href="https://pypi.org/project/workplan/" target="_blank" rel="noopener">Workplan on PyPI</a> &middot; Open source</p>
+        </div>
+      </section>
+
+      <section class="mt-5" aria-labelledby="th-ethos">
+        <h2 id="th-ethos">Ethos</h2>
+        <p>Five principles hold for every product:</p>
+        <ol>
+          <li><strong>Self-hosted.</strong> Everything runs on hardware the owner controls, the code is open, and leaving is easy.</li>
+          <li><strong>Legible.</strong> State lives in plain files: YAML rules, Markdown plans, git history, static registries.</li>
+          <li><strong>Steered.</strong> People adjust flows, step forwards and back through generations.</li>
+          <li><strong>Measured.</strong> Change is evaluated against clear definitions.</li>
+          <li><strong>Accountable.</strong> Models generate, draft and propose, but accountability stays with people.</li>
+        </ol>
+        <p>The same principles shape our advisory work on <a href="/sovereign-ai.html">AI an organisation controls</a>.</p>
+      </section>
+
+    </div>
+  </div>
+</main>
