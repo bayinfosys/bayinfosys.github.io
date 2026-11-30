@@ -24,7 +24,7 @@ permalink: /thesis.html
 
       <section class="mt-5" aria-labelledby="th-loop">
         <h2 id="th-loop">The loop</h2>
-        <p>Three parts make the loop, each with its own job. A source generates, a gauge measures, and a weir holds back changes until we are ready.</p>
+        <p>Three parts make the loop, each with its own job. Generation, measurement, and approval.</p>
         <figure class="mt-4">
           <svg viewBox="0 40 760 256" role="img" aria-labelledby="th-loop-title" style="width: 100%; height: auto; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;" font-size="13">
             <title id="th-loop-title">A person accepts the change.</title>
@@ -43,25 +43,25 @@ permalink: /thesis.html
             <text x="380" y="176" text-anchor="middle" font-size="11.5" fill="#888">accepted changes</text>
             <g>
               <rect x="36" y="72" width="208" height="80" rx="8" fill="#FFF" stroke="#AAA" stroke-width="1.25"/>
-              <text x="52" y="96" font-weight="600" fill="#444">The product: the stream</text>
+              <text x="52" y="96" font-weight="600" fill="#444">The product</text>
               <text x="52" y="116" font-size="11.5" fill="#444">Generated content, steered</text>
               <text x="52" y="132" font-size="11.5" fill="#444">by users; generating signal</text>
             </g>
             <g>
               <rect x="276" y="72" width="208" height="80" rx="8" fill="#FFF" stroke="#AAA" stroke-width="1.25"/>
-              <text x="292" y="96" font-weight="600" fill="#444">Clientlog: the measurement</text>
+              <text x="292" y="96" font-weight="600" fill="#444">Clientlog</text>
               <text x="292" y="116" font-size="11.5" fill="#444">Measures events against</text>
               <text x="292" y="132" font-size="11.5" fill="#444">definitions kept as code</text>
             </g>
             <g>
               <rect x="516" y="72" width="208" height="80" rx="8" fill="#EEE" stroke="#333" stroke-width="2"/>
-              <text x="532" y="96" font-weight="600" fill="#333">Workplan: the weir</text>
+              <text x="532" y="96" font-weight="600" fill="#333">Workplan</text>
               <text x="532" y="116" font-size="11.5" fill="#333">A person reviews</text>
               <text x="532" y="132" font-size="11.5" fill="#333">proposed changes</text>
             </g>
             <g>
               <rect x="36" y="208" width="688" height="64" rx="8" fill="#EEE" stroke="#AAA" stroke-width="1.25"/>
-              <text x="52" y="232" font-weight="600" fill="#444">Marigold: the source</text>
+              <text x="52" y="232" font-weight="600" fill="#444">Marigold</text>
               <text x="52" y="252" font-size="11.5" fill="#444">Runs models which support the loop, on hardware the owner controls</text>
             </g>
           </svg>
@@ -74,21 +74,21 @@ permalink: /thesis.html
         <h2 id="th-products">The products</h2>
 
         <div class="sov-option">
-          <h3>Marigold: the source</h3>
+          <h3>Marigold</h3>
           <p>A package manager and runtime for local AI applications. Every application on a machine shares one model layer: weights are downloaded once, held in one cache, and queued for the GPU. Applications are small packages, installed by name from registries, and able to run offline. Marigold can also host Clientlog and Workplan.</p>
           <p class="sov-meta"><a href="https://marigold.run" target="_blank" rel="noopener">marigold.run</a> &middot; <a href="https://github.com/bayinfosys/marigold" target="_blank" rel="noopener">Source on GitHub</a> &middot; Open source</p>
         </div>
 
         <div class="sov-option">
-          <h3>Clientlog: the measurement</h3>
+          <h3>Clientlog</h3>
           <p>Cookieless analytics that classify events by rules. The rules are plain YAML kept in the product's repository, so a person or a model can draft rules and check them before they apply, like any other change. Results arrive as digests and webhooks, ready for ingest.</p>
           <p class="sov-meta"><a href="https://www.clientlog.bayis.co.uk/" target="_blank" rel="noopener">clientlog.bayis.co.uk</a></p>
         </div>
 
         <div class="sov-option">
-          <h3>Workplan: the weir</h3>
+          <h3>Workplan</h3>
           <p>Planning for AI-assisted development, kept in git itself. A workplan describes the goals, it is broken down into tasks, and incremental changes proposed to read the goal; the maintainer reads it and accepts or rejects each patch. On full-auto an agent can do all the work, or it can be entirely human.</p>
-          <p class="sov-meta"><a href="https://pypi.org/project/workplan/" target="_blank" rel="noopener">Workplan on PyPI</a> &middot; Open source</p>
+          <p class="sov-meta"><a href="https://workplan.bayis.co.uk/" target="_blank" rel="noopener">workplan.bayis.co.uk</a> &middot; <a href="https://github.com/bayinfosys/workplan" target="_blank" rel="noopener">Source on GitHub</a> &middot; Open source</p>
         </div>
       </section>
 
